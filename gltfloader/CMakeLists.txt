@@ -25,6 +25,6 @@ target_include_directories(gltfloader PUBLIC
 )
 
 add_subdirectory(tinygltf)
-target_link_libraries(gltfloader PRIVATE Qt${QT_VERSION_MAJOR}::Widgets Qt${QT_VERSION_MAJOR}::OpenGLWidgets tinygltf)
+target_link_libraries(gltfloader PRIVATE Qt${QT_VERSION_MAJOR}::Widgets Qt${QT_VERSION_MAJOR}::${OPENGL_WIDGETS} tinygltf)
 
 target_compile_definitions(gltfloader PRIVATE GLTFLOADER_LIBRARY)

@@ -8,8 +8,15 @@ set(CMAKE_AUTOUIC ON)
 set(CMAKE_AUTOMOC ON)
 set(CMAKE_AUTORCC ON)
 
-find_package(QT NAMES Qt6 Qt5 REQUIRED COMPONENTS Widgets OpenGLWidgets)
-find_package(Qt${QT_VERSION_MAJOR} REQUIRED COMPONENTS Widgets OpenGLWidgets)
+find_package(QT NAMES Qt6 Qt5 REQUIRED COMPONENTS Core)
+
+if(QT_VERSION_MAJOR EQUAL 6)
+    set(OPENGL_WIDGETS OpenGLWidgets)
+else()
+    set(OPENGL_WIDGETS OpenGL)
+endif()
+
+find_package(Qt${QT_VERSION_MAJOR} REQUIRED COMPONENTS Widgets ${OPENGL_WIDGETS})
 
 set(PROJECT_SOURCES
         main.cpp
@@ -21,9 +28,8 @@ set(PROJECT_SOURCES
 add_executable(itmo-gl-hw-2026
     ${PROJECT_SOURCES}
 
-    models/christmas_village.glb
-    models/coliseum.glb
-    models/portal_gun.glb
+    models/venus.glb
+    models/jojo.glb
 
     shaders/template.fs
     shaders/template.vs
@@ -33,4 +39,4 @@ add_executable(itmo-gl-hw-2026
 )
 
 add_subdirectory(gltfloader)
-target_link_libraries(itmo-gl-hw-2026 PRIVATE Qt${QT_VERSION_MAJOR}::Widgets Qt${QT_VERSION_MAJOR}::OpenGLWidgets gltfloader)
+target_link_libraries(itmo-gl-hw-2026 PRIVATE Qt${QT_VERSION_MAJOR}::Widgets Qt${QT_VERSION_MAJOR}::${OPENGL_WIDGETS} gltfloader)
